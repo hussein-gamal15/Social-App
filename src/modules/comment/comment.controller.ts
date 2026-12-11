@@ -23,10 +23,16 @@ export const createCommentController = async (
             return;
         }
 
-        const comment = await createCommentService(postId, userId, req.body.content);
+        const comment = await createCommentService(
+            postId,
+            userId,
+            req.body.content,
+            req.body.parentId || null
+        );
+
         res.status(201).json({
             success: true,
-            message: "Comment created successfully",
+            message: req.body.parentId ? "Reply created successfully" : "Comment created successfully",
             data: comment
         });
     } catch (error) {

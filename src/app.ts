@@ -5,6 +5,7 @@ import authRoutes from "./modules/auth/auth.routes";
 import userRoutes from "./modules/user/user.routes";
 import postRoutes from "./modules/post/post.routes";
 import commentRoutes from "./modules/comment/comment.routes";
+import notificationRoutes from "./modules/notification/notification.routes";
 import { errorHandler } from "./modules/middlewares/error.middleware";
 
 const app: Application = express();
@@ -25,6 +26,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Global Error Handler
 app.use(errorHandler);
